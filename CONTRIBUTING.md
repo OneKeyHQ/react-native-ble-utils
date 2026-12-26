@@ -89,13 +89,16 @@ Our pre-commit hooks verify that the linter and tests pass when committing.
 
 ### Publishing to npm
 
-We use [release-it](https://github.com/release-it/release-it) to make it easier to publish new versions. It handles common tasks like bumping version based on semver, creating tags and releases etc.
+The GitHub workflow `publish-npm-package` stages the package on npm with Trusted Publishing. No npm token is needed.
 
-To publish new versions, run the following:
+1. Set `version` in `package.json` to a version that npm does not have yet, and push the branch.
+2. In GitHub, open Actions, choose `publish-npm-package`, pick the branch and click **Run workflow**.
+3. The run builds the package and stages it. It is green when the version is staged; the run summary shows the package, version, dist-tag, branch and commit.
+4. An npm owner approves the version with 2FA on npmjs.com under Staged Packages. Only then is it public.
 
-```sh
-yarn release
-```
+A version with a prerelease part, such as `1.2.3-alpha.0`, gets the dist-tag `next`. A version like `1.2.3` gets `latest`.
+
+If the run fails, open it and click **Re-run failed jobs**. If npm already has the version, set a new version and start a new run. If the version is only staged, an npm owner can approve it as it is, or reject it; after a rejection it can be staged again.
 
 ### Scripts
 

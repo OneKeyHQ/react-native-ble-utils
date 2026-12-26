@@ -41,7 +41,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git@github.com:OneKeyHQ/react-native-ble-utils.git"
+    "url": "git+https://github.com/OneKeyHQ/react-native-ble-utils.git"
   },
   "author": "OnekeyHQ <dev@onekey.so> (https://onekey.so)",
   "license": "MIT",
