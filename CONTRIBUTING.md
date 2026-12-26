@@ -93,8 +93,8 @@ The GitHub workflow `publish-npm-package` stages the package on npm with Trusted
 
 1. Set `version` in `package.json` to a version that npm does not have yet, and push the branch.
 2. In GitHub, open Actions, choose `publish-npm-package`, pick the branch and click **Run workflow**.
-3. The run builds the package and stages it. It is green when the version is staged; the run summary shows the package, version, dist-tag, branch and commit.
-4. An npm owner approves the version with 2FA on npmjs.com under Staged Packages. Only then is it public.
+3. The run builds the package and stages it. It is green when the version is staged. The summary of the job `stage` shows the package, version, dist-tag and shasum it read from the tarball, with the ref and commit.
+4. An npm owner approves the version with 2FA on npmjs.com under Staged Packages, after checking that name, version, dist-tag and shasum there equal that table. Only then is it public.
 
 A version with a prerelease part, such as `1.2.3-alpha.0`, gets the dist-tag `next`. A version like `1.2.3` gets `latest`.
 
